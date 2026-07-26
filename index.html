@@ -170,17 +170,34 @@
       padding: 132px 0 72px;
     }
     .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
-    .hero h1 span {
+    .hero h1 > span {
       display: block;
       color: transparent;
       background: linear-gradient(110deg, var(--text) 4%, var(--accent) 48%, var(--accent-2));
       -webkit-background-clip: text;
       background-clip: text;
     }
-    .anagram-name {
+    .hero h1 > .anagram-name {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .015em;
       min-width: 7.4em;
       font-variant-ligatures: none;
       white-space: nowrap;
+    }
+    .name-letter {
+      display: inline-block;
+      min-width: .58em;
+      text-align: center;
+      transition:
+        transform .9s cubic-bezier(.2, .85, .2, 1),
+        filter .9s ease,
+        opacity .9s ease;
+      will-change: transform;
+    }
+    .name-letter.name-gap { margin-right: .16em; }
+    .name-letter.is-moving {
+      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent-2) 56%, transparent));
     }
     .status {
       display: inline-flex;
@@ -751,13 +768,25 @@
     const anagramName = document.getElementById('anagramName');
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const names = ['Dmitrii Frolov', 'LordVitoFirim'];
-    const shuffleLetters = phrase => {
-      const letters = [...phrase.replace(/\s/g, '')];
-      for (let index = letters.length - 1; index > 0; index -= 1) {
-        const swapIndex = Math.floor(Math.random() * (index + 1));
-        [letters[index], letters[swapIndex]] = [letters[swapIndex], letters[index]];
-      }
-      return letters.join('');
+    const compactLetters = phrase => [...phrase.replace(/\s/g, '')];
+    const applyNameGap = (letters, phrase) => {
+      letters.forEach(letter => letter.classList.remove('name-gap'));
+      const gapIndex = phrase.indexOf(' ');
+      if (gapIndex === -1) return;
+
+      const lettersBeforeGap = compactLetters(phrase.slice(0, gapIndex)).length;
+      letters[lettersBeforeGap - 1]?.classList.add('name-gap');
+    };
+    const buildName = phrase => {
+      anagramName.textContent = '';
+      const letters = compactLetters(phrase).map(char => {
+        const letter = document.createElement('span');
+        letter.className = 'name-letter';
+        letter.textContent = char;
+        return letter;
+      });
+      letters.forEach(letter => anagramName.appendChild(letter));
+      applyNameGap(letters, phrase);
     };
 
     const morphName = (targetIndex = 1) => {
@@ -767,22 +796,52 @@
       }
 
       const target = names[targetIndex];
-      let frame = 0;
-      const totalFrames = 18;
-      const interval = window.setInterval(() => {
-        frame += 1;
-        if (frame >= totalFrames) {
-          window.clearInterval(interval);
-          anagramName.textContent = target;
-          anagramName.setAttribute('aria-label', target);
-          window.setTimeout(() => morphName(targetIndex === 0 ? 1 : 0), 1700);
-          return;
-        }
+      const targetLetters = compactLetters(target);
+      const currentLetters = [...anagramName.querySelectorAll('.name-letter')];
+      const firstRects = new Map(currentLetters.map(letter => [letter, letter.getBoundingClientRect()]));
+      const letterBuckets = new Map();
 
-        anagramName.textContent = shuffleLetters(target);
-      }, 70);
+      currentLetters.forEach(letter => {
+        const key = letter.textContent.toLowerCase();
+        letterBuckets.set(key, [...(letterBuckets.get(key) || []), letter]);
+      });
+
+      const reorderedLetters = targetLetters.map(char => letterBuckets.get(char.toLowerCase()).shift());
+      reorderedLetters.forEach((letter, index) => {
+        letter.textContent = targetLetters[index];
+        anagramName.appendChild(letter);
+      });
+      applyNameGap(reorderedLetters, target);
+
+      const lastRects = new Map(reorderedLetters.map(letter => [letter, letter.getBoundingClientRect()]));
+      reorderedLetters.forEach(letter => {
+        const first = firstRects.get(letter);
+        const last = lastRects.get(letter);
+        letter.style.transition = 'none';
+        letter.style.transform = `translate(${first.left - last.left}px, ${first.top - last.top}px)`;
+        letter.classList.add('is-moving');
+      });
+
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          reorderedLetters.forEach(letter => {
+            letter.style.transition = '';
+            letter.style.transform = 'translate(0, 0)';
+          });
+        });
+      });
+
+      window.setTimeout(() => {
+        anagramName.setAttribute('aria-label', target);
+        reorderedLetters.forEach(letter => {
+          letter.classList.remove('is-moving');
+          letter.style.transform = '';
+        });
+        window.setTimeout(() => morphName(targetIndex === 0 ? 1 : 0), 1800);
+      }, 920);
     };
 
+    buildName(names[0]);
     window.setTimeout(() => morphName(1), 1400);
 
     document.getElementById('year').textContent = new Date().getFullYear();
