@@ -177,6 +177,11 @@
       -webkit-background-clip: text;
       background-clip: text;
     }
+    .anagram-name {
+      min-width: 7.4em;
+      font-variant-ligatures: none;
+      white-space: nowrap;
+    }
     .status {
       display: inline-flex;
       align-items: center;
@@ -477,7 +482,7 @@
       <div class="container hero-grid">
         <div>
           <div class="status"><span class="status-dot"></span> R&amp;D Engineer · Scientific Computing</div>
-          <h1>Dmitrii <span>Frolov.</span></h1>
+          <h1><span class="anagram-name" id="anagramName" aria-label="Dmitrii Frolov">Dmitrii Frolov</span></h1>
           <p class="lead">I build high-performance numerical methods and multiphysics simulation tools, connecting mathematical rigor with production-ready scientific software.</p>
           <div class="hero-actions">
             <a class="button primary" href="#projects">Explore my work
@@ -742,6 +747,43 @@
         glow.style.top = `${event.clientY}px`;
       }, { passive: true });
     }
+
+    const anagramName = document.getElementById('anagramName');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const names = ['Dmitrii Frolov', 'LordVitoFirim'];
+    const shuffleLetters = phrase => {
+      const letters = [...phrase.replace(/\s/g, '')];
+      for (let index = letters.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [letters[index], letters[swapIndex]] = [letters[swapIndex], letters[index]];
+      }
+      return letters.join('');
+    };
+
+    const morphName = (targetIndex = 1) => {
+      if (motionQuery.matches) {
+        anagramName.textContent = names[0];
+        return;
+      }
+
+      const target = names[targetIndex];
+      let frame = 0;
+      const totalFrames = 18;
+      const interval = window.setInterval(() => {
+        frame += 1;
+        if (frame >= totalFrames) {
+          window.clearInterval(interval);
+          anagramName.textContent = target;
+          anagramName.setAttribute('aria-label', target);
+          window.setTimeout(() => morphName(targetIndex === 0 ? 1 : 0), 1700);
+          return;
+        }
+
+        anagramName.textContent = shuffleLetters(target);
+      }, 70);
+    };
+
+    window.setTimeout(() => morphName(1), 1400);
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
