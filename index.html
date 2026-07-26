@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dmitrii Frolov — R&D engineer and researcher working on scientific computing, FEM/SEM, numerical methods and quantum transport.">
+  <meta name="theme-color" content="#070a12">
+  <meta property="og:title" content="Dmitrii Frolov — R&D Engineer">
+  <meta property="og:description" content="Scientific computing, multiphysics simulation, FEM/SEM and quantum transport.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/92401928?v=4">
+  <title>Dmitrii Frolov — R&D Engineer</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-soft: #0c1120;
+      --panel: rgba(15, 22, 40, 0.72);
+      --panel-solid: #10172a;
+      --text: #f7f9ff;
+      --muted: #9ca8c3;
+      --line: rgba(151, 166, 204, 0.18);
+      --accent: #80a8ff;
+      --accent-2: #74f0c4;
+      --accent-3: #be8cff;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.38);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-soft: #edf1f8;
+      --panel: rgba(255, 255, 255, 0.74);
+      --panel-solid: #ffffff;
+      --text: #101525;
+      --muted: #59647a;
+      --line: rgba(35, 52, 89, 0.14);
+      --accent: #315fe7;
+      --accent-2: #0d9d79;
+      --accent-3: #7a45d6;
+      --shadow: 0 30px 80px rgba(47, 63, 103, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 13% 8%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 31rem),
+        radial-gradient(circle at 86% 22%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      opacity: .32;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(to bottom, black, transparent 72%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--accent); color: #071020; }
+
+    .cursor-glow {
+      position: fixed;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 50%;
+      z-index: -2;
+      pointer-events: none;
+      filter: blur(40px);
+      opacity: .11;
+      transform: translate(-50%, -50%);
+      background: var(--accent);
+    }
+
+    .container { width: min(calc(100% - 38px), var(--max)); margin-inline: auto; }
+    .section { padding: 108px 0; scroll-margin-top: 80px; }
+    .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 44px; align-items: end; margin-bottom: 40px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent-2);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.08; letter-spacing: -.04em; }
+    h1 { margin-bottom: 25px; font-size: clamp(3.3rem, 8vw, 7.7rem); font-weight: 760; }
+    h2 { margin-bottom: 0; font-size: clamp(2.25rem, 5vw, 4.35rem); }
+    h3 { margin-bottom: 13px; font-size: 1.25rem; }
+    .lead { max-width: 720px; color: var(--muted); font-size: clamp(1.04rem, 2vw, 1.25rem); }
+    .section-copy { margin-bottom: 0; color: var(--muted); font-size: 1.05rem; }
+
+    .nav-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+      padding: 8px 10px 8px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--bg) 74%, transparent);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, .12);
+      backdrop-filter: blur(18px) saturate(150%);
+      pointer-events: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 760; letter-spacing: -.025em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid color-mix(in srgb, var(--accent) 52%, var(--line));
+      border-radius: 11px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 28%, transparent), color-mix(in srgb, var(--accent-2) 15%, transparent));
+      font-size: .8rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .91rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-actions { display: flex; gap: 8px; }
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--panel);
+      cursor: pointer;
+    }
+    .menu-button { display: none; }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding: 132px 0 72px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
+    .hero h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(110deg, var(--text) 4%, var(--accent) 48%, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 23px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--panel);
+      font-size: .82rem;
+      backdrop-filter: blur(14px);
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 18px var(--accent-2); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0 44px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-weight: 720;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 70%, var(--line)); }
+    .button.primary { color: #08101e; background: linear-gradient(120deg, var(--accent), var(--accent-2)); border-color: transparent; }
+    .button.secondary { background: var(--panel); backdrop-filter: blur(14px); }
+    .button svg { width: 18px; height: 18px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: color-mix(in srgb, var(--panel) 60%, transparent); font-size: .78rem; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 610px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background:
+        linear-gradient(150deg, color-mix(in srgb, var(--accent) 15%, transparent), transparent 38%),
+        var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, color-mix(in srgb, var(--accent) 36%, transparent) 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    .profile-card {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      right: 30px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 2;
+    }
+    .avatar { width: 68px; height: 68px; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, .25); }
+    .profile-card strong { display: block; font-size: 1.05rem; }
+    .profile-card span { color: var(--muted); font-size: .83rem; }
+    .mesh {
+      position: absolute;
+      inset: 130px 23px 34px;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+    }
+    .mesh svg { width: 100%; height: 100%; filter: drop-shadow(0 20px 30px rgba(0,0,0,.32)); }
+    .mesh-line { stroke: color-mix(in srgb, var(--accent) 66%, transparent); stroke-width: 1; fill: none; }
+    .mesh-line.alt { stroke: color-mix(in srgb, var(--accent-2) 68%, transparent); }
+    .mesh-node { fill: var(--text); }
+    .mesh-pulse { fill: var(--accent-2); filter: drop-shadow(0 0 8px var(--accent-2)); animation: pulse 2.6s infinite; }
+    .floating-chip {
+      position: absolute;
+      z-index: 3;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--bg-soft) 76%, transparent);
+      box-shadow: 0 18px 40px rgba(0,0,0,.24);
+      backdrop-filter: blur(16px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .74rem;
+    }
+    .chip-a { right: 25px; top: 154px; }
+    .chip-b { left: 24px; bottom: 35px; }
+    .chip-c { right: 28px; bottom: 92px; color: var(--accent-2); }
+
+    @keyframes pulse { 50% { opacity: .25; transform: scale(.7); transform-origin: center; } }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: -34px; position: relative; z-index: 5; }
+    .stat {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      box-shadow: 0 18px 45px rgba(0,0,0,.12);
+      backdrop-filter: blur(18px);
+    }
+    .stat strong { display: block; margin-bottom: 6px; font-size: 1.45rem; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: .84rem; }
+
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 54%, var(--line)); }
+    .card::after { content: ""; position: absolute; width: 180px; height: 180px; right: -90px; bottom: -120px; border-radius: 50%; background: var(--accent); filter: blur(70px); opacity: .08; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+    .card p { color: var(--muted); margin-bottom: 0; }
+    .card-number { display: block; margin-bottom: 55px; color: var(--accent-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+    .skill-cloud { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
+    .skill-cloud span { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--bg-soft) 58%, transparent); color: var(--muted); font-size: .79rem; }
+
+    .timeline { display: grid; gap: 14px; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 28px;
+      align-items: start;
+      padding: 28px 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--panel);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .timeline-item:hover { transform: translateX(4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .timeline-date { color: var(--accent-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+    .timeline-item h3 { margin-bottom: 7px; }
+    .timeline-company { color: var(--muted); font-size: .9rem; }
+    .timeline-item p { margin: 16px 0 0; color: var(--muted); max-width: 800px; }
+    .timeline-index { color: color-mix(in srgb, var(--muted) 45%, transparent); font-size: 1.5rem; font-weight: 800; }
+
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project { display: flex; flex-direction: column; min-height: 390px; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 70px; }
+    .project-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-soft); }
+    .project-icon svg { width: 23px; height: 23px; }
+    .project-link { color: var(--muted); transition: color .2s ease, transform .2s ease; }
+    .project-link:hover { color: var(--accent); transform: translate(2px, -2px); }
+    .project h3 { font-size: 1.55rem; }
+    .project p { flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .project-tags span { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .72rem; }
+
+    .publication {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 55px;
+      padding: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(140deg, color-mix(in srgb, var(--accent-3) 9%, transparent), var(--panel));
+      box-shadow: var(--shadow);
+    }
+    .publication-mark { display: grid; place-items: center; min-height: 260px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-soft); font-size: clamp(4rem, 8vw, 7rem); font-weight: 800; letter-spacing: -.09em; color: transparent; -webkit-text-stroke: 1px var(--accent-3); }
+    .publication h3 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
+    .publication-meta { color: var(--accent-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+    .publication p { color: var(--muted); }
+
+    .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .education-card { min-height: 250px; }
+    .education-card .degree { margin-bottom: 45px; color: var(--accent-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+    .education-card small { color: var(--muted); }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 30px;
+      align-items: end;
+      padding: clamp(34px, 6vw, 70px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 16rem),
+        radial-gradient(circle at 10% 120%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 25rem),
+        var(--panel-solid);
+      box-shadow: var(--shadow);
+    }
+    .contact-panel h2 { max-width: 780px; margin-bottom: 24px; }
+    .contact-panel p { max-width: 650px; color: var(--muted); }
+    .contact-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+
+    footer { padding: 30px 0 45px; color: var(--muted); font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .footer-links { display: flex; gap: 18px; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 940px) {
+      .hero-grid, .section-head, .publication, .contact-panel { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 520px; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+      .span-7, .span-5, .span-4, .span-8 { grid-column: span 12; }
+      .projects, .education-grid { grid-template-columns: 1fr; }
+      .project { min-height: 310px; }
+      .timeline-item { grid-template-columns: 130px 1fr; }
+      .timeline-index { display: none; }
+      .contact-actions { justify-content: flex-start; }
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--bg-soft);
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 10px; }
+      .menu-button { display: grid; }
+    }
+
+    @media (max-width: 620px) {
+      .section { padding: 82px 0; }
+      .container { width: min(calc(100% - 24px), var(--max)); }
+      .nav-wrap { top: 10px; }
+      .nav { min-height: 56px; }
+      .brand span:last-child { display: none; }
+      .hero { padding-top: 105px; }
+      h1 { font-size: clamp(3rem, 18vw, 5rem); }
+      .hero-visual { min-height: 455px; }
+      .profile-card { top: 20px; left: 20px; right: 20px; }
+      .mesh { inset: 112px 12px 50px; }
+      .chip-a { top: 128px; right: 12px; }
+      .chip-b { left: 12px; bottom: 18px; }
+      .chip-c { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 18px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 9px; padding: 24px; }
+      .card, .publication, .contact-panel { padding: 24px; }
+      .publication-mark { min-height: 180px; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      .cursor-glow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Dmitrii Frolov, home">
+        <span class="brand-mark">DF</span>
+        <span>Dmitrii Frolov</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button" id="themeToggle" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-button menu-button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status"><span class="status-dot"></span> R&amp;D Engineer · Scientific Computing</div>
+          <h1>Dmitrii <span>Frolov.</span></h1>
+          <p class="lead">I build high-performance numerical methods and multiphysics simulation tools, connecting mathematical rigor with production-ready scientific software.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">Explore my work
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 14 0m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="button secondary" href="https://www.canva.com/d/BJtrjL1iqeMIJYH" target="_blank" rel="noreferrer">View résumé</a>
+          </div>
+          <div class="hero-tags" aria-label="Core areas">
+            <span class="tag">FEM / SEM</span>
+            <span class="tag">Mortar coupling</span>
+            <span class="tag">Model Order Reduction</span>
+            <span class="tag">Quantum transport</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Abstract finite-element visualization">
+          <div class="profile-card">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/92401928?v=4" alt="Dmitrii Frolov GitHub avatar">
+            <div><strong>Numerical R&amp;D</strong><span>From equations to reliable solvers</span></div>
+          </div>
+          <div class="floating-chip chip-a">K u + Bᵀ λ = f</div>
+          <div class="floating-chip chip-b">MOR · FEM · SEM · CUDA</div>
+          <div class="floating-chip chip-c">residual &lt; 10⁻⁸</div>
+          <div class="mesh" aria-hidden="true">
+            <svg viewBox="0 0 500 440" role="img">
+              <defs>
+                <linearGradient id="surface" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="var(--accent)" stop-opacity=".18"/>
+                  <stop offset="1" stop-color="var(--accent-2)" stop-opacity=".03"/>
+                </linearGradient>
+              </defs>
+              <path d="M61 320 128 105 262 60 420 143 442 327 279 391Z" fill="url(#surface)" stroke="var(--line)"/>
+              <path class="mesh-line" d="M61 320 128 105 262 60 420 143 442 327 279 391 61 320Z"/>
+              <path class="mesh-line" d="M61 320 156 278 279 391M128 105 174 190 61 320M262 60 286 180 128 105M420 143 286 180 442 327M279 391 286 180 156 278M174 190 286 180 156 278M174 190 128 105M156 278 61 320M286 180 262 60M442 327 279 391"/>
+              <path class="mesh-line alt" d="M174 190 220 257 156 278M286 180 220 257 279 391M420 143 344 255 442 327M286 180 344 255 220 257M344 255 279 391"/>
+              <g>
+                <circle class="mesh-node" cx="61" cy="320" r="3"/><circle class="mesh-node" cx="128" cy="105" r="3"/><circle class="mesh-node" cx="262" cy="60" r="3"/><circle class="mesh-node" cx="420" cy="143" r="3"/><circle class="mesh-node" cx="442" cy="327" r="3"/><circle class="mesh-node" cx="279" cy="391" r="3"/><circle class="mesh-node" cx="156" cy="278" r="3"/><circle class="mesh-node" cx="174" cy="190" r="3"/><circle class="mesh-node" cx="286" cy="180" r="3"/><circle class="mesh-node" cx="220" cy="257" r="3"/><circle class="mesh-node" cx="344" cy="255" r="3"/>
+                <circle class="mesh-pulse" cx="220" cy="257" r="6"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container stats reveal" aria-label="Highlights">
+      <div class="stat"><strong>5+ years</strong><span>Scientific research</span></div>
+      <div class="stat"><strong>FEM / SEM</strong><span>Multiphysics solvers</span></div>
+      <div class="stat"><strong>Python + C++</strong><span>Core engineering stack</span></div>
+      <div class="stat"><strong>Ph.D.</strong><span>Quantum transport research</span></div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">About</span><h2>Complex physics.<br>Clear computation.</h2></div>
+          <p class="section-copy">My work sits at the intersection of applied mathematics, computational physics and software engineering. I focus on turning difficult models into scalable numerical algorithms that remain accurate, interpretable and useful in real engineering workflows.</p>
+        </div>
+        <div class="bento">
+          <article class="card span-7 reveal">
+            <span class="card-number">01 / SCIENTIFIC COMPUTING</span>
+            <h3>High-performance numerical simulation</h3>
+            <p>Development of numerical algorithms for multiphysics thermo-elastic problems, non-conforming mesh coupling and reduced-order modeling for semiconductor manufacturing applications.</p>
+            <div class="skill-cloud"><span>Finite Elements</span><span>Spectral Elements</span><span>Mortar Method</span><span>Model Order Reduction</span><span>Thermoelasticity</span></div>
+          </article>
+          <article class="card span-5 reveal">
+            <span class="card-number">02 / RESEARCH</span>
+            <h3>Quantum transport &amp; spin phenomena</h3>
+            <p>Theoretical modeling of correlated semiconductor nanostructures, spin filtering and transport in coupled quantum systems.</p>
+            <div class="skill-cloud"><span>Quantum Mechanics</span><span>Spin Dynamics</span><span>Nanostructures</span></div>
+          </article>
+          <article class="card span-4 reveal">
+            <span class="card-number">03 / SOFTWARE</span>
+            <h3>Engineering stack</h3>
+            <p>Python and C++ for solver development, scientific prototyping and data analysis.</p>
+            <div class="skill-cloud"><span>Python</span><span>C++</span><span>CUDA</span><span>NumPy</span><span>SQL</span></div>
+          </article>
+          <article class="card span-8 reveal">
+            <span class="card-number">04 / ECOSYSTEM</span>
+            <h3>From mesh generation to visualization</h3>
+            <p>Practical experience with FEniCSx, MFEM, FreeFEM, ParaView and Salome, including custom discretizations, mesh pipelines and numerical post-processing.</p>
+            <div class="skill-cloud"><span>FEniCSx</span><span>MFEM</span><span>FreeFEM</span><span>ParaView</span><span>Salome</span><span>Matlab</span><span>Wolfram Mathematica</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Experience</span><h2>Research to production.</h2></div>
+          <p class="section-copy">A path spanning industrial R&amp;D, university research and teaching — with a consistent focus on mathematics, computation and physical modeling.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2024 — PRESENT</div>
+            <div><h3>R&amp;D Engineer</h3><div class="timeline-company">Huawei Technologies</div><p>Developing high-performance numerical algorithms for multiphysics thermo-elastic simulation. Built FEM/SEM components with Mortar coupling and Model Order Reduction; resulting modules were used in semiconductor manufacturing workflows and hardware-software development.</p></div>
+            <div class="timeline-index">01</div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2024</div>
+            <div><h3>Mathematics Instructor</h3><div class="timeline-company">National Research Nuclear University MEPhI</div><p>Taught mathematical analysis, linear algebra and complex function theory, translating rigorous mathematics into clear problem-solving frameworks.</p></div>
+            <div class="timeline-index">02</div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2021 — PRESENT</div>
+            <div><h3>Researcher</h3><div class="timeline-company">Lomonosov Moscow State University · Faculty of Physics</div><p>Research in semiconductor physics, cryoelectronics and quantum transport, including theoretical models, numerical simulations and comparison with experimental data.</p></div>
+            <div class="timeline-index">03</div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2019 — 2021</div>
+            <div><h3>Junior Researcher</h3><div class="timeline-company">Lomonosov Moscow State University · Faculty of Physics</div><p>Numerical modeling of quantum-mechanical processes using differential equations, matrix methods, tensor analysis, probability theory and mathematical statistics.</p></div>
+            <div class="timeline-index">04</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Selected GitHub</span><h2>Open technical work.</h2></div>
+          <p class="section-copy">Public implementations and learning resources focused on numerical methods and modern scientific software engineering.</p>
+        </div>
+        <div class="projects">
+          <article class="card project reveal">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 17 10 5l4 14 3-9 3 7"/></svg></div>
+              <a class="project-link" href="https://github.com/LordVitoFirim/Dumka3" target="_blank" rel="noreferrer" aria-label="Open DUMKA3 on GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            </div>
+            <h3>DUMKA3</h3>
+            <p>A numerical implementation of the stabilized DUMKA3 method for mildly stiff systems of ordinary differential equations, with scripts and notebooks for experiments.</p>
+            <div class="project-tags"><span>PYTHON</span><span>ODE</span><span>STABILIZED RK</span></div>
+          </article>
+          <article class="card project reveal">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 18V8l7-4 7 4v10l-7 4Z"/><path d="m5 8 7 4 7-4M12 12v10"/></svg></div>
+              <a class="project-link" href="https://github.com/LordVitoFirim/TSRKC2" target="_blank" rel="noreferrer" aria-label="Open TSRKC2 on GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            </div>
+            <h3>TSRKC2</h3>
+            <p>An implementation-oriented exploration of an explicit stabilized second-order time-stepping method for large systems arising in scientific computing.</p>
+            <div class="project-tags"><span>PYTHON</span><span>TIME INTEGRATION</span><span>NUMERICS</span></div>
+          </article>
+          <article class="card project reveal">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M7 3v6m10-6v6M5 11h14v9H5z"/><path d="m9 15 2 2 4-4"/></svg></div>
+              <a class="project-link" href="https://github.com/LordVitoFirim/Template_CMake" target="_blank" rel="noreferrer" aria-label="Open Template CMake on GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            </div>
+            <h3>Modern CMake Guide</h3>
+            <p>A practical target-based CMake template and Russian-language guide covering libraries, executables, dependencies, tests and maintainable project structure.</p>
+            <div class="project-tags"><span>C++20</span><span>CMAKE</span><span>EDUCATION</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Research</span><h2>Quantum systems,<br>modeled precisely.</h2></div>
+          <p class="section-copy">My doctoral work explores electronic transport in correlated semiconductor nanostructures through theoretical models, numerical simulation and experimental comparison.</p>
+        </div>
+        <article class="publication reveal">
+          <div class="publication-mark">S↑</div>
+          <div>
+            <div class="publication-meta">JOURNAL OF MAGNETISM AND MAGNETIC MATERIALS · 2023</div>
+            <h3>Effective spin filtering in correlated semiconductor nanostructures</h3>
+            <p>V. N. Mantsevich, I. V. Rozhansky, D. A. Frolov, N. S. Maslova and N. S. Averkiev.</p>
+            <p>The work investigates spin-selective electronic transport in interacting nanosystems and contributes to the theoretical foundation of nanoscale spin filtering.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Education</span><h2>Physics as a foundation.</h2></div>
+          <p class="section-copy">Continuous study at the Faculty of Physics of Lomonosov Moscow State University, from coupled quantum dots to correlated transport.</p>
+        </div>
+        <div class="education-grid">
+          <article class="card education-card reveal"><div class="degree">PH.D. · 2023 — PRESENT</div><h3>Electronic Transport in Correlated Semiconductor Nanostructures</h3><small>Lomonosov Moscow State University · Faculty of Physics</small></article>
+          <article class="card education-card reveal"><div class="degree">M.SC. · 2021 — 2023</div><h3>Electronic Transport with Interparticle Correlations</h3><small>Lomonosov Moscow State University · Faculty of Physics</small></article>
+          <article class="card education-card reveal"><div class="degree">B.SC. · 2017 — 2021</div><h3>Spin Relaxation in Coupled Quantum Dots</h3><small>Lomonosov Moscow State University · Faculty of Physics</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Let’s solve something difficult.</h2>
+            <p>Open to conversations about scientific computing, numerical simulation, solver development and research collaborations.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button primary" href="mailto:kolfor63@gmail.com">Email me</a>
+            <a class="button secondary" href="https://github.com/LordVitoFirim" target="_blank" rel="noreferrer">GitHub profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Dmitrii Frolov. Built for GitHub Pages.</span>
+      <div class="footer-links"><a href="mailto:kolfor63@gmail.com">Email</a><a href="https://github.com/LordVitoFirim">GitHub</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const savedTheme = localStorage.getItem('theme');
+    const preferredLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    root.dataset.theme = savedTheme || (preferredLight ? 'light' : 'dark');
+
+    themeToggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme);
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navItems = [...navLinks.querySelectorAll('a')];
+    const updateActiveLink = () => {
+      const y = window.scrollY + 160;
+      let current = '';
+      sections.forEach(section => { if (section.offsetTop <= y) current = section.id; });
+      navItems.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+    };
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    updateActiveLink();
+
+    const glow = document.querySelector('.cursor-glow');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', event => {
+        glow.style.left = `${event.clientX}px`;
+        glow.style.top = `${event.clientY}px`;
+      }, { passive: true });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
