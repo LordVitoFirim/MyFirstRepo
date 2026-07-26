@@ -2,6 +2,10 @@
 
 A modern, responsive one-page portfolio for **Dmitrii Frolov**, R&D Engineer and researcher in scientific computing, numerical methods and quantum transport.
 
+## Website
+
+Open the published site: https://lordvitofirim.github.io/MyFirstRepo/
+
 ## Highlights
 
 - Dark/light theme with saved preference
